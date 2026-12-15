@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#F5F7FA">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png?v=2">
+<link rel="apple-touch-icon" sizes="1024x1024" href="icon.png?v=2">
 <title>퓨어화이트 계단청소 코스</title>
 <style>
 :root{
@@ -524,7 +524,7 @@ button:disabled{opacity:.25;cursor:default}
 <div class="app">
   <nav class="nav">
     <div class="brand">
-      <img src="icon.png" alt="PW">
+      <img src="icon.png?v=2" alt="PW">
       <div>
         <div class="brand-name">퓨어화이트 코스</div>
         <div class="brand-sub" id="todaySub"></div>
@@ -1319,7 +1319,7 @@ render();
 // 홈화면 앱: 오프라인에서도 열리도록 서비스워커 등록
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./sw.js?v=1').catch(function () {});
+    navigator.serviceWorker.register('./sw.js?v=2').catch(function () {});
   });
 }
 </script>
