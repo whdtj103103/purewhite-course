@@ -941,11 +941,11 @@ try {
   const saved = JSON.parse(localStorage.getItem(KEY));
   if (saved && Array.isArray(saved.items) && saved.items.length) { data = saved; restored = true; }
 } catch(e) {}
-// 홈화면 앱을 처음 열었을 때는 오늘 요일(월~금)과 이번 달을 보여준다.
+// 홈화면 앱을 처음 열었을 때는 이번 달로 열고, 오늘이 청소 요일이면 오늘을 보여준다.
 if (!restored) {
   data.month = currentMonth();
   const t = new Date().getDay() - 1;
-  if (t >= 0 && t < 5) data.day = t;
+  if (t >= 0 && t < 5 && data.items.some(x => x.day === t)) data.day = t;
 }
 data.month = data.month || currentMonth();
 data.day = Number.isInteger(data.day) ? data.day : 0;
