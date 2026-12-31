@@ -1,5 +1,5 @@
 // 퓨어화이트 코스 — 홈화면 앱 서비스워커 (네트워크 우선 + 오프라인 폴백)
-const CACHE = 'pw-course-v3';
+const CACHE = 'pw-course-v4';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.png'];
 
 self.addEventListener('install', event => {

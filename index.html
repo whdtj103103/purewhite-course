@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#F5F7FA">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon.png?v=3">
-<link rel="apple-touch-icon" sizes="1024x1024" href="icon.png?v=3">
+<link rel="icon" type="image/png" href="icon.png?v=4">
+<link rel="apple-touch-icon" sizes="1024x1024" href="icon.png?v=4">
 <title>퓨어화이트 계단청소 코스</title>
 <style>
 :root{
@@ -388,10 +388,17 @@ button:disabled{opacity:.25;cursor:default}
 
 .scard-mid{
   display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:5px;
+  margin-top:7px;
+}
+.scard-row{
+  display:flex;
   flex-wrap:wrap;
   align-items:center;
   gap:6px;
-  margin-top:7px;
+  max-width:100%;
 }
 .tag-payer{
   font-size:12.5px;
@@ -680,7 +687,7 @@ table.xl td.xl-empty{
 <div class="app">
   <nav class="nav">
     <div class="brand">
-      <img src="icon.png?v=3" alt="PW">
+      <img src="icon.png?v=4" alt="PW">
       <div>
         <div class="brand-name">퓨어화이트 코스</div>
         <div class="brand-sub" id="todaySub"></div>
@@ -1327,9 +1334,11 @@ function render() {
           ${hasPrice ? `<div class="sprice">${money(x.amount)}원</div>` : ''}
         </div>
         ${(isNew || x.name || x.memo) ? `<div class="scard-mid">
-          ${isNew ? `<span class="tag-new">신규</span>` : ''}
-          ${x.name ? `<span class="tag-payer">입금자 · ${esc(x.name)}</span>` : ''}
-          ${x.memo ? `<span class="tag-memo">📌 ${esc(x.memo)}</span>` : ''}
+          ${(isNew || x.name) ? `<div class="scard-row">
+            ${isNew ? `<span class="tag-new">신규</span>` : ''}
+            ${x.name ? `<span class="tag-payer">입금자 · ${esc(x.name)}</span>` : ''}
+          </div>` : ''}
+          ${x.memo ? `<div class="scard-row"><span class="tag-memo">📌 ${esc(x.memo)}</span></div>` : ''}
         </div>` : ''}
         <div class="scard-foot">
           <button class="pay-toggle ${isPaid ? 'on' : ''}" data-check="${esc(x.id)}">${isPaid ? '✓ 입금완료' : '○ 입금확인'}</button>
@@ -1604,7 +1613,7 @@ render();
 // 홈화면 앱: 오프라인에서도 열리도록 서비스워커 등록
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./sw.js?v=3').catch(function () {});
+    navigator.serviceWorker.register('./sw.js?v=4').catch(function () {});
   });
 }
 </script>
